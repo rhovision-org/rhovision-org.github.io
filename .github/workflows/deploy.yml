@@ -1,9 +1,11 @@
 name: Build & Deploy
 
+# Manual only. The Gridsome build no longer installs (vue-popover 1.6.2
+# was unpublished from npm), and a successful run would replace master,
+# which now carries the hand-edited org menu at /. Repair the build and
+# port the menu into the source before turning the push trigger back on.
 on:
-  push:	
-    branches:	
-      - source
+  workflow_dispatch:
 
 jobs:
   build:
@@ -11,9 +13,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v1
+        uses: actions/checkout@v4
 
-      - uses: actions/cache@v2
+      - uses: actions/cache@v4
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-modules-${{ hashFiles('**/yarn.lock') }}
