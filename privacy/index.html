@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · rhovision</title>
+<meta name="description" content="Privacy policy for rhovision, RhoBuilder and BYOID.">
+<link rel="icon" href="/logos.svg">
+<link rel="canonical" href="https://rhovision-org.github.io/privacy/">
+<style>
+  :root { --bg:#fff; --fg:#1b1f24; --muted:#59636e; --card:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --card:#151b23; --line:#3d444d; --link:#4493f8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:1.75rem; margin:0 0 4px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; }
+  h3 { font-size:1rem; margin:20px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 16px; }
+  a { color:var(--link); }
+  nav.top { margin-bottom:24px; font-size:.95rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid var(--line); }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">rhovision-org</a> · <b>Privacy</b> · <a href="/terms/">Terms</a></nav>
+
+  <h1>Privacy policy</h1>
+  <p class="lead">Effective 16 December 2026. Covers rhovision.org, RhoBuilder and BYOID.</p>
+
+  <div class="card">
+    <p><b>The short version.</b> rhovision is an open-source community project. We do not sell or rent
+    personal data, we do not show ads, and we do not add analytics or tracking cookies to these apps.
+    BYOID keeps your identity keys in your own browser. Anything you choose to anchor on a blockchain
+    is public and permanent.</p>
+  </div>
+
+  <h2>Who we are</h2>
+  <p>"rhovision", "we" and "us" mean the rhovision open-source community and the maintainers of the
+  <a href="https://github.com/rhovision-org">rhovision-org</a> GitHub organization, who run the services
+  listed below. The source code for every service is public in that organization.</p>
+
+  <h2>Services this policy covers</h2>
+  <table>
+    <tr><th>Service</th><th>Where</th></tr>
+    <tr><td>rhovision websites and demos</td><td><a href="https://www.rhovision.org">rhovision.org</a> and the static sites at rhovision-org.github.io, including the BYOID and RhoBuilder Studio demos</td></tr>
+    <tr><td>BYOID (Bring Your Own Identity)</td><td><a href="https://byoid.rhobot.net/">byoid.rhobot.net</a></td></tr>
+    <tr><td>RhoBuilder (hosted studio)</td><td>Our invite-only hosted RhoBuilder studio</td></tr>
+  </table>
+  <p>If you run the open-source software yourself, you are the operator and this policy does not apply to your copy.</p>
+
+  <h2>What we collect, and why</h2>
+
+  <h3>Websites and static demos</h3>
+  <p>These are static pages served by GitHub Pages or a plain web server. We add no analytics, ads or
+  tracking cookies. The hosting provider keeps standard access logs (such as IP address, time and page
+  requested) for security and operations; see
+  <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
+  Demos may store data in your own browser (local storage or IndexedDB). That data never leaves your
+  device unless you send it somewhere, and you can delete it by clearing site data in your browser.</p>
+
+  <h3>BYOID</h3>
+  <p>When you link an account by signing in with Google, GitHub, Facebook or Apple, that provider sends
+  us your basic profile: account identifier, username, name, email address (and whether it is verified)
+  and profile picture URL. We request only the scopes needed for that (<code>openid email profile</code>
+  for Google, <code>read:user user:email</code> for GitHub).</p>
+  <ul>
+    <li>We use the profile once, to sign an attestation that links that account to your decentralized
+    identifier (DID). The attestation contains one-way hashes of these fields, not the fields themselves.</li>
+    <li>The profile is held in server memory for your sign-in session (about one hour) and passed to your
+    browser. We do not write it to a database or to logs.</li>
+    <li>Your DID keys, credentials and wallet are generated and stored in your browser. We never receive
+    your private keys.</li>
+    <li>Session cookie: <code>byoid_sid</code> is a strictly necessary cookie that keeps you signed in during
+    the linking flow. It expires after about one hour.</li>
+  </ul>
+
+  <h3>RhoBuilder (hosted studio)</h3>
+  <p>The hosted studio is invite-only. An administrator adds you by email address, and you sign in with
+  GitHub or Google. We keep:</p>
+  <ul>
+    <li>Your email address and the GitHub or Google account identifier bound to it, so we can recognise
+    you. A session cookie keeps you signed in.</li>
+    <li>Your workspace (designs, generated projects) and your deploy wallet, encrypted with a password
+    that only you know. These live in your own private account on our server.</li>
+    <li>Operational logs of sign-ins and routing, for security and troubleshooting.</li>
+  </ul>
+  <p>If you use the AI assistant, you supply your own API key for the model provider you choose. The key
+  is held only in memory for your session and is not written to disk. The prompts and design content you
+  send through the assistant go to that provider and are handled under that provider's own privacy policy.</p>
+
+  <h2>Public blockchain data</h2>
+  <p>Some actions write to the public rholo blockchain or testnet: anchoring a DID or a link event in
+  BYOID, publishing a proof card, or deploying a contract from RhoBuilder. Blockchain data is public,
+  replicated by many nodes and cannot be edited or deleted, by us or anyone else.</p>
+  <ul>
+    <li>A BYOID link event contains the provider name, a hash of your provider account identifier, a hash
+    of the signed attestation and the time of linking.</li>
+    <li>A proof card, if you choose to publish one, also contains your username and the signed attestation.</li>
+    <li>Hashes cannot be reversed, but someone who already knows a value (for example your email address)
+    can check whether it matches. Only anchor or publish what you are comfortable making public.</li>
+  </ul>
+
+  <h2>Sharing</h2>
+  <p>We do not sell, rent or trade personal data. We share it only with the services needed to run the
+  apps (our hosting providers, and the sign-in or AI providers you choose to use), or when the law requires it.</p>
+
+  <h2>Retention</h2>
+  <p>BYOID sign-in data is kept only for the session. RhoBuilder account data, workspaces and wallets are
+  kept until you ask us to delete them or the hosted studio is shut down. Server logs are rotated routinely.
+  Blockchain data is permanent.</p>
+
+  <h2 id="data-deletion">Your choices and data deletion</h2>
+  <p>You can ask to see, correct or delete the personal data we hold about you. To request deletion:</p>
+  <ol>
+    <li>Open an issue at <a href="https://github.com/rhovision-org/rhovision-org.github.io/issues/new?title=Data%20request">github.com/rhovision-org/rhovision-org.github.io/issues</a>
+    titled "Data request". Name the service, but do not post personal details in the issue; a maintainer
+    will contact you privately to confirm who you are.</li>
+    <li>We delete your account data, workspace and stored wallet within 30 days and confirm when it is done.</li>
+  </ol>
+  <p>You can also revoke our access at any time in your Google, GitHub, Facebook or Apple account settings,
+  and clear BYOID or demo data by clearing site data in your browser. We cannot remove data that has been
+  written to a public blockchain.</p>
+
+  <h2>Children</h2>
+  <p>These services are not directed to children under 13 (or the minimum age in your country), and we do
+  not knowingly collect their data.</p>
+
+  <h2>Security</h2>
+  <p>Secrets stay on the server and are never sent to the browser, each RhoBuilder user runs in an
+  isolated account, and BYOID keys never leave your device. No system is perfectly secure, so please
+  protect your own keys and passwords.</p>
+
+  <h2>Changes</h2>
+  <p>We will post changes on this page and update the effective date. The history of this page is public in
+  <a href="https://github.com/rhovision-org/rhovision-org.github.io/commits/master/privacy/index.html">its repository</a>.</p>
+
+  <footer>See also the <a href="/terms/">terms of service</a>. Questions: open an issue at
+  <a href="https://github.com/rhovision-org/rhovision-org.github.io/issues">rhovision-org/rhovision-org.github.io</a>.</footer>
+</main>
+</body>
+</html>
