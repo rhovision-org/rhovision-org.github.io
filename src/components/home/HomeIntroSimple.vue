@@ -23,6 +23,15 @@
         <a href="https://rchain.coop" style="color:aquamarine;">Rchain</a> world
         computer algorithmically constrained to obey our rules.
       </p>
+      <p class="intro__lead lead post mb">
+        Rholang is the contract language of the
+        <a href="https://github.com/rhovision-org/quantum-logical-framework/blob/main/MyBot.md#the-path-into-the-collective" style="color:aquamarine;">RhoVision collective intelligence</a>:
+        autonomous people and their bots meeting in
+        <a href="https://rhovision-org.github.io/quantum-os/" style="color:aquamarine;">rooms</a>,
+        forming <a href="https://rhovision-org.github.io/rhogov/" style="color:aquamarine;">groups</a>
+        and recording what they decide on
+        <a href="https://rholo.org" style="color:aquamarine;">rholo</a>.
+      </p>
       <p class="intro__links">
         <g-link to="/docs/" class="button primary button--large">
           <span>Get started</span>
