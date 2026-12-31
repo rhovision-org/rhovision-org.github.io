@@ -1,0 +1,26 @@
+name: Source build check
+
+on:
+  pull_request:
+    branches: [source]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Compatibility verification only. This legacy toolchain is not a
+      # deployment policy; the hand-edited master branch is left untouched.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '14.21.3'
+      - run: npm install --global yarn@1.22.22
+      - run: yarn install --frozen-lockfile --non-interactive
+      - run: node scripts/check-starter-disclosure.cjs
+      - run: yarn build
