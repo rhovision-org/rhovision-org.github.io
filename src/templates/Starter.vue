@@ -33,12 +33,10 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           </a>
 
-          <Popover name="InstallThis" :closeOnContentClick="false">
-            <div slot="face">
-              <button class="button primary button--small">Install now  </button>
-            </div>
+          <details class="starter__install-disclosure">
+            <summary class="button primary button--small">Install now</summary>
 
-            <div slot="content">
+            <div class="starter__install-panel">
               <p style="margin-bottom: .5rem; display: block;">
               Install locally with <strong><g-link to="/docs/gridsome-cli/">Gridsome CLI</g-link></strong>
               </p>
@@ -61,7 +59,7 @@
                 </a>
               </div>
             </div>
-          </Popover>
+          </details>
         </div>
       </div>
 
@@ -98,7 +96,6 @@ import ClipboardIcon from '~/assets/images/icon-clipboard.svg'
 import GithubIcon from '~/assets/images/github-logo.svg'
 import NetlifyLogo from '~/assets/images/logo-netlify-small.svg'
 import CodeSandboxLogo from '~/assets/images/logo-codesandbox.svg'
-import Popover from 'vue-popover'
 
 const cache = {}
 
@@ -109,7 +106,6 @@ export default {
     ClipboardIcon,
     NetlifyLogo,
     CodeSandboxLogo,
-    Popover,
     GithubIcon
   },
 
@@ -242,13 +238,23 @@ query ($id: ID!) {
   }
 }
 
-.popover {
-  &__container {
+.starter__install-disclosure {
+  position: relative;
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+.starter__install-panel {
     position: absolute;
-    top: 87%;
+    top: calc(100% + 8px);
     right: -15px;
     z-index: 999;
     width: 500px;
+    max-width: calc(100vw - 32px);
     padding: var(--space);
     background-color: var(--bg);
     box-shadow: var(--glow);
@@ -279,6 +285,5 @@ query ($id: ID!) {
       border-width: 11px;
       margin-left: -11px;
     }
-  }
 }
 </style>
